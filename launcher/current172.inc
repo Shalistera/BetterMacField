@@ -95,6 +95,8 @@ static void prepareClone172(NSString *source) {
     if(!sameFile172([source stringByAppendingPathComponent:@"Endfield"],[installed stringByAppendingPathComponent:@"Endfield"]))
         fail(@"请使用 PlayCover 已安装的所选区域原游戏创建公开版副本。");
     source=installed;validate172(source);
+    if([command172(@"/usr/bin/codesign",@[@"-d",@"--entitlements",@"-",@"--xml",source]) containsString:@"(deny file* file-read* file-read-metadata file-ioctl)"])
+        fail(@"请先在 PlayCover 关闭这个游戏的「启用绕过越狱检测」。\n开着它时游戏副本无法启动。在 PlayCover 右键游戏 → 设置 →「绕过」里关掉，从 PlayCover 启动一次游戏并退出，再回到这里启动。\nTurn off \"Enable Jailbreak Bypass\" for this game in PlayCover (right-click the game → Settings → Bypasses), start the game once from PlayCover, quit it, then launch again here. The BetterMacField copy cannot start while it is on.");
     NSFileManager *fm=NSFileManager.defaultManager;NSString *parent=root172().stringByDeletingLastPathComponent;
     if(![parent.stringByResolvingSymlinksInPath isEqual:parent])fail(@"副本目录不能是符号链接。");directory(parent);
     int lock=open([parent stringByAppendingPathComponent:@"public-game.lock"].fileSystemRepresentation,O_CREAT|O_RDWR|O_CLOEXEC,0600);

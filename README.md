@@ -70,7 +70,7 @@ By default ⌘G also switches back to the game's own upscaler at 50% and to phon
 
 ### How to use it
 
-1. Install the game in PlayCover. In PlayCover's settings for the game, under **Bypasses**, turn on **Block SleepSpamming**. Start the game once from PlayCover, let it finish downloading its data, then quit.
+1. Install the game in PlayCover. In PlayCover's settings for the game, under **Bypasses**, turn on **Block SleepSpamming** and leave **Enable Jailbreak Bypass** off (the game copy cannot start with it on). Start the game once from PlayCover, let it finish downloading its data, then quit.
 2. Download `BetterMacField-macOS-arm64.zip` from [Releases](https://github.com/Shalistera/BetterMacField/releases), unzip it and open `BetterMacField.app`. You do not need Python, Xcode or the terminal.
 3. Read the risk notice (see below) and decide.
 4. If you have both Global and CN installed, the launcher asks which one. With only one installed it picks that one.
@@ -108,7 +108,8 @@ To uninstall: quit the game, click 恢复 PlayCover 设置 under 高级 · 维�
 | "公开版组件已更新。请先退出游戏" | You updated BetterMacField while the game was running. Quit the game and start again. |
 | Flicker or smearing with MetalFX Temporal | It is experimental. Switch back to Spatial. |
 | A setting seems to do nothing | Settings apply once you are in the open world. Options marked 下次启动 need a game restart. |
-| The game crashes right at launch | First check that the original game still starts from PlayCover. If it does, open an issue. |
+| "请先在 PlayCover 关闭这个游戏的「启用绕过越狱检测」" (turn off Jailbreak Bypass first) | **Enable Jailbreak Bypass** is on for the game in PlayCover. Turn it off under Bypasses, start the game once from PlayCover, quit, then launch from BetterMacField again. |
+| The game crashes right at launch | On 0.6.1 or earlier, first make sure **Enable Jailbreak Bypass** is off in PlayCover (see the row above). Then check that the original game still starts from PlayCover. If it does, open an issue. |
 
 **Please do not re-sign the game copy with `codesign` yourself.** That removes its sandbox. The game may start, but the plugin can no longer reach the launcher and nothing works ([#2](https://github.com/Shalistera/BetterMacField/issues/2)).
 
@@ -218,7 +219,7 @@ BetterMacField 是套在这上面的一个启动器，补两件事：
 
 ### 怎么用
 
-1. 用 PlayCover 装好游戏。在 PlayCover 里这个游戏的设置 →「绕过」中打开 **Block SleepSpamming**。先从 PlayCover 正常进一次游戏，把资源下完，然后退出。
+1. 用 PlayCover 装好游戏。在 PlayCover 里这个游戏的设置 →「绕过」中打开 **Block SleepSpamming**，「启用绕过越狱检测」保持关闭（开着它游戏副本启动不了）。先从 PlayCover 正常进一次游戏，把资源下完，然后退出。
 2. 从 [Releases](https://github.com/Shalistera/BetterMacField/releases) 下载 `BetterMacField-macOS-arm64.zip`，解压后打开 `BetterMacField.app`。不需要 Python、Xcode，也不用碰终端。
 3. 看一下风险提示（见下文），自己决定用不用。
 4. 两个服都装了，启动器会让你选；只装了一个就自动选它。
@@ -255,7 +256,8 @@ BetterMacField 会往游戏进程里多注入一个模块。PlayCover 本来就�
 | 「公开版组件已更新。请先退出游戏」 | 游戏还开着的时候换了新版 BetterMacField。退出游戏再启动。 |
 | 开了 MetalFX 时间超分后画面闪或者拖影 | 它是实验功能，换回空间超分。 |
 | 改了设置好像没反应 | 进了大世界设置才生效；标「下次启动」的要重开游戏。 |
-| 一启动就闪退 | 先确认从 PlayCover 直接开原版是正常的。原版正常的话，来提 issue。 |
+| 「请先在 PlayCover 关闭这个游戏的『启用绕过越狱检测』」 | PlayCover 里给这个游戏开了「启用绕过越狱检测」。在「绕过」里关掉，从 PlayCover 启动一次游戏并退出，再用 BetterMacField 启动。 |
+| 一启动就闪退 | 0.6.1 及更早版本：先确认 PlayCover 里「启用绕过越狱检测」是关的（见上一行）。再确认从 PlayCover 直接开原版是正常的。原版正常的话，来提 issue。 |
 
 **请不要自己用 `codesign` 给游戏副本重新签名。** 这样会把它的沙盒去掉。游戏也许能启动，但插件再也连不上启动器，所有功能都不会生效（[#2](https://github.com/Shalistera/BetterMacField/issues/2)）。
 

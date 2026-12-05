@@ -54,6 +54,13 @@ int main(int argc,const char **argv) {
             return 0;
         } @catch(NSException *e) { fprintf(stderr,"%s\n",e.reason.UTF8String); return 1; } }
     }
+    if (argc > 1 && !strcmp(argv[1], "--fixture-prepare")) {
+        @autoreleasepool { @try {
+            selectRegion172(NSProcessInfo.processInfo.arguments,NO);
+            prepareClone172(clientPath());
+            return 0;
+        } @catch(NSException *e) { fprintf(stderr,"%s\n",e.reason.UTF8String); return 1; } }
+    }
     return launcher_main(argc,argv);
 }
 ''')
@@ -201,6 +208,32 @@ int main(int argc,const char **argv) {
         self.assertEqual(plistlib.loads(cn_plist.read_bytes()), dict(keymapping=True))
         self.assertFalse((state/'playcover-settings-cn.json').exists())
         self.assertEqual((global_plist.read_bytes(), global_record.read_bytes()), before)
+
+    def test_copy_is_refused_for_a_jailbreak_bypass_signature(self):
+        library = self.home/'Library'
+        shutil.rmtree(library, ignore_errors=True)
+        self.addCleanup(shutil.rmtree, library, ignore_errors=True)
+        app = library/'Containers/io.playcover.PlayCover/Applications'/(BUNDLE_ID+'.app')
+        shutil.copytree(self.app, app)
+        (app/'Info.plist').write_bytes(plistlib.dumps(self.info))
+        signed = self.root/'Endfield'
+        subprocess.run(['xcrun', 'clang', '-x', 'c', '-', '-o', str(signed)],
+                       input='int main(void){return 0;}', text=True, check=True)
+        entitlements = self.root/'entitlements.plist'
+        rules = ['(deny file* file-read* file-read-metadata file-ioctl (literal "/bin/sh"))']
+        for bypass in (False, True):
+            with self.subTest(bypass=bypass):
+                if bypass:  # PlayCover's first Jailbreak Bypass rule
+                    rules.append('(deny file* file-read* file-read-metadata file-ioctl)')
+                entitlements.write_bytes(plistlib.dumps({'com.apple.security.temporary-exception.sbpl': rules}))
+                subprocess.run(['codesign', '--force', '--sign', '-', '--entitlements', str(entitlements),
+                                str(signed)], check=True, capture_output=True)
+                shutil.copy2(signed, app/'Endfield')
+                result = subprocess.run([str(self.executable), '--fixture-prepare', '--region', 'global'],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual('Jailbreak Bypass' in result.stderr, bypass, result.stderr)
+        self.assertFalse((library/'Application Support/BetterMacField/PlayCover').exists())
 
     def test_current_identity_survives_signature_changes(self):
         thin = self.unity.read_bytes()
