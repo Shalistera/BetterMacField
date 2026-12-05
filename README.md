@@ -3,7 +3,7 @@
 Play **Arknights: Endfield** on a Mac with a real keyboard and mouse, and with better graphics.
 在 Mac 上用键鼠玩《明日方舟：终末地》，画面也更好看。
 
-**0.6.1 (test release) · for the iOS 1.7.2 client · 测试版，适配 iOS 1.7.2**
+**0.6.2 (test release) · for the iOS 1.7.2 client · 测试版，适配 iOS 1.7.2**
 
 [English](#english) · [简体中文](#简体中文)
 
@@ -126,6 +126,7 @@ Open an [issue](https://github.com/Shalistera/BetterMacField/issues) and include
 - **Global** has been played for real on one machine (M1 Max, macOS 27). That does not cover every map, character or fight, or other macOS versions.
 - **CN** has only been checked offline.
 - **The 0.6.1 frame-drop fix** was confirmed in game on my own build; the public package itself was only checked offline.
+- **The 0.6.2 Jailbreak Bypass message** was checked with automated tests and a small test app. It has not been tried with the game itself, and the 0.6.2 package was only checked offline.
 
 The full record is in [validation](docs/validation.md).
 
@@ -274,6 +275,7 @@ BetterMacField 会往游戏进程里多注入一个模块。PlayCover 本来就�
 - **国际服**在一台机器上（M1 Max，macOS 27）实际玩过。没有覆盖所有地图、角色和战斗，也没测过其他 macOS 版本。
 - **国服**只做过离线核对。
 - **0.6.1 修的周期性掉帧**在我自己的版本里进游戏确认过；公开安装包本身只做了离线检查。
+- **0.6.2 的越狱检测绕过提示**用自动测试和一个小测试程序检查过，没有在游戏本体上试；0.6.2 安装包也只做了离线检查。
 
 完整记录见[验证记录](docs/validation.md)。
 
