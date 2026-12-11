@@ -61,6 +61,17 @@ int main(int argc,const char **argv) {
             return 0;
         } @catch(NSException *e) { fprintf(stderr,"%s\n",e.reason.UTF8String); return 1; } }
     }
+    if (argc > 1 && !strcmp(argv[1], "--fixture-settings")) {
+        @autoreleasepool {
+            selectedRegion172=@"global";
+            BMFLauncher *launcher=[BMFLauncher new];
+            NSButton *on=[NSButton checkboxWithTitle:@"" target:nil action:NULL];on.state=NSControlStateValueOn;
+            launcher.controls=[@{@"contact":on,@"ssr":[NSButton checkboxWithTitle:@"" target:nil action:NULL]} mutableCopy];
+            NSData *data=[NSJSONSerialization dataWithJSONObject:launcher.settings options:0 error:nil];
+            fwrite(data.bytes,1,data.length,stdout);
+            return 0;
+        }
+    }
     return launcher_main(argc,argv);
 }
 ''')
@@ -234,6 +245,26 @@ int main(int argc,const char **argv) {
                 self.assertEqual(result.returncode, 1)
                 self.assertEqual('Jailbreak Bypass' in result.stderr, bypass, result.stderr)
         self.assertFalse((library/'Application Support/BetterMacField/PlayCover').exists())
+
+    def test_switches_are_saved_and_loaded_as_booleans(self):
+        library = self.home/'Library'
+        shutil.rmtree(library, ignore_errors=True)
+        self.addCleanup(shutil.rmtree, library, ignore_errors=True)
+        state = library/'Application Support/BetterMacField'
+        state.mkdir(parents=True)
+        (self.resources/'features.json').write_text(json.dumps(dict(fields=[
+            dict(key='gtao', default=False), dict(key='keyboard', default=True),
+            dict(key='contact', default=False), dict(key='ssr', default=False),
+            dict(key='shadowResolution', default=0)])))
+        (state/'settings-global.json').write_text(json.dumps(dict(gtao=1, keyboard=0, shadowResolution=1024)))
+        result = subprocess.run([str(self.executable), '--fixture-settings'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        settings = json.loads(result.stdout)
+        self.assertIs(settings['gtao'], True)
+        self.assertIs(settings['keyboard'], False)
+        self.assertIs(settings['contact'], True)
+        self.assertIs(settings['ssr'], False)
+        self.assertEqual(settings['shadowResolution'], 1024)
 
     def test_current_identity_survives_signature_changes(self):
         thin = self.unity.read_bytes()

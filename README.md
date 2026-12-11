@@ -3,7 +3,7 @@
 Play **Arknights: Endfield** on a Mac with a real keyboard and mouse, and with better graphics.
 在 Mac 上用键鼠玩《明日方舟：终末地》，画面也更好看。
 
-**0.6.2 (test release) · for the iOS 1.7.2 client · 测试版，适配 iOS 1.7.2**
+**0.6.3 (test release) · for the iOS 1.7.2 client · 测试版，适配 iOS 1.7.2**
 
 [English](#english) · [简体中文](#简体中文)
 
@@ -108,6 +108,7 @@ To uninstall: quit the game, click 恢复 PlayCover 设置 under 高级 · 维�
 | "公开版组件已更新。请先退出游戏" | You updated BetterMacField while the game was running. Quit the game and start again. |
 | Flicker or smearing with MetalFX Temporal | It is experimental. Switch back to Spatial. |
 | A setting seems to do nothing | Settings apply once you are in the open world. Options marked 下次启动 need a game restart. |
+| An on/off option never takes effect, or the game menu says "不支持的即时设置" | A bug in 0.6.2 and earlier ([#3](https://github.com/Shalistera/BetterMacField/issues/3)). Update to 0.6.3; your saved settings are kept. |
 | "请先在 PlayCover 关闭这个游戏的「启用绕过越狱检测」" (turn off Jailbreak Bypass first) | **Enable Jailbreak Bypass** is on for the game in PlayCover. Turn it off under Bypasses, start the game once from PlayCover, quit, then launch from BetterMacField again. |
 | The game crashes right at launch | On 0.6.1 or earlier, first make sure **Enable Jailbreak Bypass** is off in PlayCover (see the row above). Then check that the original game still starts from PlayCover. If it does, open an issue. |
 
@@ -127,6 +128,7 @@ Open an [issue](https://github.com/Shalistera/BetterMacField/issues) and include
 - **CN** has only been checked offline.
 - **The 0.6.1 frame-drop fix** was confirmed in game on my own build; the public package itself was only checked offline.
 - **The 0.6.2 Jailbreak Bypass message** was checked with automated tests and a small test app. It has not been tried with the game itself, and the 0.6.2 package was only checked offline.
+- **The 0.6.3 fix for on/off options** was checked with automated tests only. The 0.6.3 package was not run with the game, so it is not yet confirmed that ambient occlusion, contact shadows and reflections render on CN.
 
 The full record is in [validation](docs/validation.md).
 
@@ -257,6 +259,7 @@ BetterMacField 会往游戏进程里多注入一个模块。PlayCover 本来就�
 | 「公开版组件已更新。请先退出游戏」 | 游戏还开着的时候换了新版 BetterMacField。退出游戏再启动。 |
 | 开了 MetalFX 时间超分后画面闪或者拖影 | 它是实验功能，换回空间超分。 |
 | 改了设置好像没反应 | 进了大世界设置才生效；标「下次启动」的要重开游戏。 |
+| 开关类的选项怎么点都不生效，或游戏内菜单显示「不支持的即时设置」 | 0.6.2 及更早版本的 bug（[#3](https://github.com/Shalistera/BetterMacField/issues/3)）。更新到 0.6.3，原来保存的设置会沿用。 |
 | 「请先在 PlayCover 关闭这个游戏的『启用绕过越狱检测』」 | PlayCover 里给这个游戏开了「启用绕过越狱检测」。在「绕过」里关掉，从 PlayCover 启动一次游戏并退出，再用 BetterMacField 启动。 |
 | 一启动就闪退 | 0.6.1 及更早版本：先确认 PlayCover 里「启用绕过越狱检测」是关的（见上一行）。再确认从 PlayCover 直接开原版是正常的。原版正常的话，来提 issue。 |
 
@@ -276,6 +279,7 @@ BetterMacField 会往游戏进程里多注入一个模块。PlayCover 本来就�
 - **国服**只做过离线核对。
 - **0.6.1 修的周期性掉帧**在我自己的版本里进游戏确认过；公开安装包本身只做了离线检查。
 - **0.6.2 的越狱检测绕过提示**用自动测试和一个小测试程序检查过，没有在游戏本体上试；0.6.2 安装包也只做了离线检查。
+- **0.6.3 修的开关类选项不生效**只用自动测试检查过。0.6.3 安装包没有进游戏跑，国服上环境光遮蔽、接触阴影和反射能否正常画出来还没有确认。
 
 完整记录见[验证记录](docs/validation.md)。
 

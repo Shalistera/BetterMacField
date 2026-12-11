@@ -16,6 +16,14 @@ int main(void) { @autoreleasepool {
     assert(commandProblem && !wantsBaseline);
     handleLiveCommand(@{@"id":@"test3", @"op":@"compare", @"enabled":@YES});
     assert(!commandProblem && wantsBaseline);
+    BMFMenu172 *menu=[BMFMenu172 new]; __block id sent=nil;
+    menu.selected=@{@"gtao":@NO}; menu.perform=^(NSString *key,id value) { sent=value; };
+    NSMenuItem *toggle=[NSMenuItem new]; toggle.representedObject=@{@"key":@"gtao"};
+    [menu toggleField:toggle];
+    assert(validValue(@"gtao", sent) && [sent boolValue]);
+    [menu toggleComparison:nil];
+    handleLiveCommand(@{@"id":@"test4", @"op":@"compare", @"enabled":sent});
+    assert(!commandProblem);
     BMFOutput172 size={0}; __block int writes=0;
     BOOL (^setSize)(int,int)=^BOOL(int w,int h) { assert(w==3840 && h==2160);writes++;return YES; };
     runOutput172(&size,2160,YES,YES,1920,1080,1,setSize);
@@ -28,5 +36,5 @@ int main(void) { @autoreleasepool {
     assert(input172KeyHeld(324) && input172KeyPressed(324) && !input172KeyReleased(324));
     input172ButtonHeld[1]=false;input172ButtonDown[1]=100;input172ButtonUp[1]=101;
     assert(!input172KeyHeld(324) && input172KeyReleased(324) && input172KeyHeld(65));
-    puts("PASS: public settings and commands, output resize ownership, zipline GetKey mouse queries");
+    puts("PASS: public settings and commands, menu switches, output resize ownership, zipline GetKey mouse queries");
 } return 0; }

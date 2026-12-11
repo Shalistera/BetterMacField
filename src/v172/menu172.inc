@@ -173,7 +173,7 @@ static NSDictionary *menu172Field(NSString *key) {
 
 - (void)toggleField:(NSMenuItem *)item {
     NSString *key = item.representedObject[@"key"];
-    if (!self.comparing && self.perform) self.perform(key, @(![self.selected[key] boolValue]));
+    if (!self.comparing && self.perform) self.perform(key, [self.selected[key] boolValue] ? @NO : @YES);
 }
 
 - (void)choosePreset:(NSMenuItem *)item {
@@ -181,7 +181,7 @@ static NSDictionary *menu172Field(NSString *key) {
 }
 
 - (void)toggleComparison:(id)sender {
-    if (self.perform) self.perform(@"compare", @(!self.comparing));
+    if (self.perform) self.perform(@"compare", self.comparing ? @NO : @YES);
 }
 
 - (void)popup:(id)sender {

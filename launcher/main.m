@@ -62,7 +62,11 @@ static NSString *stateRoot(void) {return [NSHomeDirectory() stringByAppendingPat
 static NSDictionary *catalog(void) {return readJSON([NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:@"features.json"]);}
 static NSDictionary *loadSettings(void) {
     NSMutableDictionary *values=[NSMutableDictionary dictionary];NSDictionary *saved=readJSON(preferencesPath());
-    for(NSDictionary *field in catalog()[@"fields"])values[field[@"key"]]=saved[field[@"key"]] ?: field[@"default"];
+    for(NSDictionary *field in catalog()[@"fields"]){
+        id value=saved[field[@"key"]] ?: field[@"default"];
+        if([value isKindOfClass:NSNumber.class] && CFGetTypeID((__bridge CFTypeRef)field[@"default"])==CFBooleanGetTypeID())value=[value boolValue] ? @YES : @NO;
+        values[field[@"key"]]=value;
+    }
     return values;
 }
 #include "current172.inc"
@@ -138,7 +142,7 @@ static NSDictionary *field172(NSString *key) {
     for(NSString *key in self.controls){
         NSControl *control=self.controls[key];
         if([control isKindOfClass:NSPopUpButton.class])v[key]=((NSPopUpButton *)control).selectedItem.representedObject;
-        else v[key]=@(((NSButton *)control).state==NSControlStateValueOn);
+        else v[key]=((NSButton *)control).state==NSControlStateValueOn ? @YES : @NO;
     }return v;
 }
 - (void)showSettings:(NSDictionary *)values {
@@ -345,7 +349,7 @@ static NSDictionary *field172(NSString *key) {
     if(self.pendingRequest)fail(@"上一项设置仍在应用中。");
     NSString *request=NSUUID.UUID.UUIDString;
     NSMutableDictionary *message=[@{@"id":request,@"session":state[@"session"],@"op":op} mutableCopy];
-    if([op isEqual:@"compare"])message[@"enabled"]=@(![state[@"comparisonBaseline"] boolValue]);
+    if([op isEqual:@"compare"])message[@"enabled"]=[state[@"comparisonBaseline"] boolValue] ? @NO : @YES;
     else{
         NSMutableDictionary *live=[NSMutableDictionary dictionary];
         for(NSDictionary *field in catalog()[@"fields"]){NSString *key=field[@"key"];if(![key isEqual:@"metalHUD"] && settings[key])live[key]=settings[key];}
